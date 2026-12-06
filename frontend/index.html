@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EventHub | Discover Events</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <input type="text" name="collegeName" placeholder="College Name" required />
+
+  <input type="text" name="department" placeholder="Department" required />
+
+  <select name="yearOfStudy" required>
+    <option value="">Select Year</option>
+    <option value="1st Year">1st Year</option>
+    <option value="2nd Year">2nd Year</option>
+    <option value="3rd Year">3rd Year</option>
+    <option value="4th Year">4th Year</option>
+  </select>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html">Event<span>Hub</span></a>
+      <nav>
+        <a href="index.html">Events</a><a href="my-bookings.html">My Bookings</a
+        ><a href="login.html" id="authLink">Login</a
+        ><button class="link-btn hidden" id="logoutBtn">Logout</button>
+      </nav>
+    </header>
+    <main class="container">
+      <section class="hero">
+        <p class="eyebrow">MAKE EVERY MOMENT COUNT</p>
+        <h1>Discover events.<br /><span>Make memories.</span></h1>
+        <p>Find experiences, meet people and be part of something exciting.</p>
+      </section>
+      <section class="toolbar">
+        <input id="searchInput" placeholder="Search events..." /><select
+          id="categoryFilter"
+        >
+          <option value="">All categories</option>
+          <option>Technology</option>
+          <option>Music</option>
+          <option>Education</option>
+          <option>Business</option>
+          <option>Sports</option>
+          <option>Other</option></select
+        ><button id="searchBtn">Search</button>
+      </section>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">WHAT'S HAPPENING</p>
+          <h2>Upcoming events</h2>
+        </div>
+      </div>
+      <div id="eventsGrid" class="events-grid"><p>Loading events...</p></div>
+      <p id="message" class="message"></p>
+    </main>
+    <footer>© 2026 EventHub · Discover. Connect. Celebrate.</footer>
+    <script src="js/common.js"></script>
+    <script src="js/events.js"></script>
+  </body>
+</html>

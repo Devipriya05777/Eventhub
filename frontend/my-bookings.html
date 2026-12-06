@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Bookings | EventHub</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html">Event<span>Hub</span></a>
+      <nav>
+        <a href="index.html">Browse Events</a>
+        <a href="my-bookings.html">My Bookings</a>
+        <button class="link-btn hidden" id="logoutBtn">Logout</button>
+      </nav>
+    </header>
+    <main class="container">
+      <p class="eyebrow">YOUR EXPERIENCES</p>
+      <h1>My bookings</h1>
+      <div id="bookingsList" class="events-grid">Loading bookings...</div>
+      <p id="message" class="message"></p>
+    </main>
+    <script src="js/common.js"></script>
+    <script src="js/bookings.js"></script>
+  </body>
+</html>

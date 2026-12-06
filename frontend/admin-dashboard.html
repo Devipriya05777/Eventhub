@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin | EventHub</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html">Event<span>Hub</span></a>
+      <nav><a href="index.html">View site</a></nav>
+    </header>
+    <main class="container">
+      <p class="eyebrow">EVENT CONTROL</p>
+      <h1>Admin dashboard</h1>
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card">
+          <h3>Total Events</h3>
+          <h2 id="totalEvents">0</h2>
+        </div>
+
+        <div class="stat-card">
+          <h3>Total Bookings</h3>
+          <h2 id="totalBookings">0</h2>
+        </div>
+
+        <div class="stat-card">
+          <h3>Available Seats</h3>
+          <h2 id="availableSeats">0</h2>
+        </div>
+      </div>
+      <form id="eventForm" class="admin-form">
+        <label>Event Image URL</label>
+        <input type="url" name="imageUrl" placeholder="Paste image URL" />
+        <input name="title" placeholder="Event title" required /><input
+          name="category"
+          placeholder="Category (Technology, Music...)"
+          required
+        /><textarea
+          name="description"
+          placeholder="Description"
+          required
+        ></textarea
+        ><input name="date" type="date" required /><input
+          name="time"
+          type="time"
+          required
+        /><input name="venue" placeholder="Venue" required /><input
+          name="capacity"
+          type="number"
+          min="1"
+          placeholder="Capacity"
+          required
+        /><input name="imageUrl" placeholder="Image URL (optional)" /><button
+          class="primary"
+        >
+          Create event
+        </button>
+      </form>
+      <p id="message" class="message"></p>
+      <h2>Manage events</h2>
+      <div id="adminEvents" class="events-grid">Loading...</div>
+    </main>
+    <script src="js/common.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>
+<div class="form-group">
+  <label for="imageUrl">Event Image URL</label>
+  <input
+    type="url"
+    id="imageUrl"
+    name="imageUrl"
+    placeholder="Paste your event image URL"
+  />
+</div>
