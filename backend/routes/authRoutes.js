@@ -3,32 +3,52 @@ const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
+
 const router = express.Router();
 
+// Generate JWT Token
 function makeToken(user) {
+  if (!process.env.JWT_SECRET) {
+    throw new Error("JWT_SECRET is missing in environment variables");
+  }
+
   return jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
     expiresIn: "7d",
   });
 }
 
+// REGISTER USER
 router.post("/register", async (req, res) => {
   try {
     const { name, email, password } = req.body;
+
     if (!name || !email || !password || password.length < 8) {
       return res.status(400).json({
         message: "Name, valid email and password (8+ characters) are required",
       });
     }
+
     const exists = await User.findOne({ email });
-    if (exists)
-      return res.status(409).json({ message: "Email is already registered" });
+
+    if (exists) {
+      return res.status(409).json({
+        message: "Email is already registered",
+      });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 12);
+
     const user = await User.create({
       name,
       email,
-      password: await bcrypt.hash(password, 12),
+      password: hashedPassword,
     });
+
+    const token = makeToken(user);
+
     res.status(201).json({
-      token: makeToken(user),
+      message: "Registration successful",
+      token,
       user: {
         id: user._id,
         name: user.name,
@@ -37,19 +57,32 @@ router.post("/register", async (req, res) => {
       },
     });
   } catch (error) {
-    res.status(500).json({ message: "Could not register user" });
+    console.error("Registration error:", error);
+
+    res.status(500).json({
+      message: "Could not register user",
+    });
   }
 });
 
+// LOGIN USER
 router.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body;
+
     const user = await User.findOne({ email });
+
     if (!user || !(await bcrypt.compare(password || "", user.password))) {
-      return res.status(401).json({ message: "Incorrect email or password" });
+      return res.status(401).json({
+        message: "Incorrect email or password",
+      });
     }
+
+    const token = makeToken(user);
+
     res.json({
-      token: makeToken(user),
+      message: "Login successful",
+      token,
       user: {
         id: user._id,
         name: user.name,
@@ -58,15 +91,23 @@ router.post("/login", async (req, res) => {
       },
     });
   } catch (error) {
-    res.status(500).json({ message: "Could not log in" });
+    console.error("Login error:", error);
+
+    res.status(500).json({
+      message: "Could not log in",
+    });
   }
 });
+
+// GET ALL USERS (ADMIN ONLY)
 router.get("/users", protect, adminOnly, async (req, res) => {
   try {
     const users = await User.find().select("-password").sort({ createdAt: -1 });
 
     res.json(users);
   } catch (error) {
+    console.error("Fetch users error:", error);
+
     res.status(500).json({
       message: "Could not fetch users",
     });
