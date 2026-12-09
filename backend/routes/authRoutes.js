@@ -18,17 +18,32 @@ function makeToken(user) {
 }
 
 // REGISTER USER
+
 router.post("/register", async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password, collegeName, department, yearOfStudy } =
+      req.body;
 
-    if (!name || !email || !password || password.length < 8) {
+    if (
+      !name ||
+      !email ||
+      !password ||
+      password.length < 8 ||
+      !collegeName ||
+      !department ||
+      !yearOfStudy
+    ) {
       return res.status(400).json({
-        message: "Name, valid email and password (8+ characters) are required",
+        message:
+          "All fields are required. Password must be at least 8 characters.",
       });
     }
 
-    const exists = await User.findOne({ email });
+    const normalizedEmail = email.trim().toLowerCase();
+
+    const exists = await User.findOne({
+      email: normalizedEmail,
+    });
 
     if (exists) {
       return res.status(409).json({
@@ -40,8 +55,11 @@ router.post("/register", async (req, res) => {
 
     const user = await User.create({
       name,
-      email,
+      email: normalizedEmail,
       password: hashedPassword,
+      collegeName,
+      department,
+      yearOfStudy,
     });
 
     const token = makeToken(user);
@@ -54,6 +72,9 @@ router.post("/register", async (req, res) => {
         name: user.name,
         email: user.email,
         role: user.role,
+        collegeName: user.collegeName,
+        department: user.department,
+        yearOfStudy: user.yearOfStudy,
       },
     });
   } catch (error) {
