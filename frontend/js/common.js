@@ -1,4 +1,4 @@
-const API = "http://localhost:5000/api";
+const API = "https://eventhub-backend-4iow.onrender.com/api";
 const token = () => localStorage.getItem("eventhub_token");
 const currentUser = () =>
   JSON.parse(localStorage.getItem("eventhub_user") || "null");
